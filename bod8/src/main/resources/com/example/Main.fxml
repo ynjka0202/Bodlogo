@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.Controller"
+      spacing="15"
+      style="-fx-background-color: #f0f8ff; -fx-padding: 20;">
+
+    <Label text="RGB7340 - Цифрүүдийн нийлбэр тоо"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a4a8c;"/>
+
+    <Label text="Тооны цифрүүдийн нийлбэр 9-өөс их байвал дахин нийлбэрийг олно. 9-өөс бага буюу тэнцүү болтол үргэлжилнэ."
+           wrapText="true"
+           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-background-color: #cce0ff; -fx-padding: 8; -fx-background-radius: 6;"/>
+
+    <Separator/>
+
+    <Label text="Натурал тоо оруулна уу (урт ≤ 50):"
+           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="inputField"
+                   promptText="Жишээ: 3247598"
+                   prefWidth="280"
+                   style="-fx-font-size: 14px; -fx-padding: 6 10; -fx-border-color: #5588cc; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+        <Button text="Бодох"
+                onAction="#calculate"
+                style="-fx-background-color: #1a4a8c; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 7 18; -fx-background-radius: 6;"/>
+        <Button text="Цэвэрлэх"
+                onAction="#clear"
+                style="-fx-background-color: #e0e0e0; -fx-text-fill: #333; -fx-font-size: 13px; -fx-padding: 7 14; -fx-background-radius: 6;"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Үр дүн:"
+           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a4a8c;"/>
+
+    <VBox spacing="4" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-padding: 12 20; -fx-border-color: #88aadd; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <Label text="Үлдсэн тоо"
+               style="-fx-font-size: 11px; -fx-text-fill: #888;"/>
+        <Label fx:id="resultLabel" text="-"
+               style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #1a4a8c;"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: #cc2222; -fx-font-size: 12px;"/>
+
+    <Separator/>
+
+    <Label text="Жишээ: 3247598 → 3+2+4+7+5+9+8=38 → 3+8=11 → 1+1=2"
+           wrapText="true"
+           style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-background-color: #e8f0ff; -fx-padding: 5 8; -fx-background-radius: 4;"/>
+
+</VBox>

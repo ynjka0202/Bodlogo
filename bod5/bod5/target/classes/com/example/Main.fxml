@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.Controller"
+      spacing="15"
+      style="-fx-background-color: #fff8f0; -fx-padding: 20;">
+
+    <Label text="RGB7162 - Томоор бичих"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #b85c00;"/>
+
+    <Label text="Үгийн хамгийн эхний үсгийг том үсгээр бичих. Бусад үсэг өөрчлөгдөхгүй."
+           wrapText="true"
+           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-background-color: #ffe5c2; -fx-padding: 8; -fx-background-radius: 6;"/>
+
+    <Separator/>
+
+    <Label text="Үг оруулна уу (зөвхөн латин үсэг, урт ≤ 10³):"
+           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="inputField"
+                   promptText="Жишээ: konjac"
+                   prefWidth="260"
+                   style="-fx-font-size: 14px; -fx-padding: 6 10; -fx-border-color: #ffaa55; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+        <Button text="Бодох"
+                onAction="#calculate"
+                style="-fx-background-color: #e07800; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 7 18; -fx-background-radius: 6;"/>
+        <Button text="Цэвэрлэх"
+                onAction="#clear"
+                style="-fx-background-color: #e0e0e0; -fx-text-fill: #333; -fx-font-size: 13px; -fx-padding: 7 14; -fx-background-radius: 6;"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Үр дүн:"
+           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #b85c00;"/>
+
+    <VBox spacing="4" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-padding: 12 20; -fx-border-color: #ffcc99; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <Label text="Томоор бичсэн үг"
+               style="-fx-font-size: 11px; -fx-text-fill: #888;"/>
+        <Label fx:id="resultLabel" text="-"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e07800;"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: #cc2222; -fx-font-size: 12px;"/>
+
+    <Separator/>
+
+    <Label text="Жишээ: ApPLe → ApPLe     |     konjac → Konjac"
+           style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-background-color: #fff0dd; -fx-padding: 5 8; -fx-background-radius: 4;"/>
+
+</VBox>

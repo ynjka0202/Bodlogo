@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.Controller"
+      spacing="20"
+      style="-fx-background-color: #1e1e2e; -fx-padding: 28;">
+
+    <!-- Гарчиг -->
+    <Label text="RGB7892"
+           style="-fx-font-size: 12px; -fx-text-fill: #6c7086; -fx-font-weight: bold;"/>
+    <Label text="Номын сангийн торгууль"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #cdd6f4;"/>
+
+    <Separator style="-fx-background-color: #45475a;"/>
+
+    <!-- Оролт: Буцааж тушаасан өдөр -->
+    <VBox spacing="8">
+        <Label text="Номыг буцааж тушаасан өдөр:"
+               style="-fx-font-size: 13px; -fx-text-fill: #a6adc8;"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Өдөр (d)" style="-fx-font-size: 11px; -fx-text-fill: #89b4fa;"/>
+                <TextField fx:id="dField" promptText="1-31" prefWidth="80"
+                           style="-fx-font-size: 15px; -fx-padding: 8 10; -fx-background-color: #313244;
+                                  -fx-text-fill: #cdd6f4; -fx-border-color: #89b4fa;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </VBox>
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Сар (m)" style="-fx-font-size: 11px; -fx-text-fill: #89b4fa;"/>
+                <TextField fx:id="mField" promptText="1-12" prefWidth="80"
+                           style="-fx-font-size: 15px; -fx-padding: 8 10; -fx-background-color: #313244;
+                                  -fx-text-fill: #cdd6f4; -fx-border-color: #89b4fa;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </VBox>
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Он (y)" style="-fx-font-size: 11px; -fx-text-fill: #89b4fa;"/>
+                <TextField fx:id="yField" promptText="жил" prefWidth="100"
+                           style="-fx-font-size: 15px; -fx-padding: 8 10; -fx-background-color: #313244;
+                                  -fx-text-fill: #cdd6f4; -fx-border-color: #89b4fa;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Оролт: Тушаах ёстой байсан өдөр -->
+    <VBox spacing="8">
+        <Label text="Тушаах ёстой байсан өдөр (дедлайн):"
+               style="-fx-font-size: 13px; -fx-text-fill: #a6adc8;"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Өдөр (d1)" style="-fx-font-size: 11px; -fx-text-fill: #f38ba8;"/>
+                <TextField fx:id="d1Field" promptText="1-31" prefWidth="80"
+                           style="-fx-font-size: 15px; -fx-padding: 8 10; -fx-background-color: #313244;
+                                  -fx-text-fill: #cdd6f4; -fx-border-color: #f38ba8;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </VBox>
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Сар (m1)" style="-fx-font-size: 11px; -fx-text-fill: #f38ba8;"/>
+                <TextField fx:id="m1Field" promptText="1-12" prefWidth="80"
+                           style="-fx-font-size: 15px; -fx-padding: 8 10; -fx-background-color: #313244;
+                                  -fx-text-fill: #cdd6f4; -fx-border-color: #f38ba8;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </VBox>
+            <VBox spacing="4" alignment="CENTER">
+                <Label text="Он (y1)" style="-fx-font-size: 11px; -fx-text-fill: #f38ba8;"/>
+                <TextField fx:id="y1Field" promptText="жил" prefWidth="100"
+                           style="-fx-font-size: 15px; -fx-padding: 8 10; -fx-background-color: #313244;
+                                  -fx-text-fill: #cdd6f4; -fx-border-color: #f38ba8;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Товч -->
+    <HBox spacing="10">
+        <Button text="▶  Тооцоолох"
+                onAction="#calculate"
+                style="-fx-background-color: #89b4fa; -fx-text-fill: #1e1e2e; -fx-font-size: 14px;
+                       -fx-font-weight: bold; -fx-padding: 9 24; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button text="Цэвэрлэх"
+                onAction="#clear"
+                style="-fx-background-color: #45475a; -fx-text-fill: #cdd6f4; -fx-font-size: 13px;
+                       -fx-padding: 9 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <Separator style="-fx-background-color: #45475a;"/>
+
+    <!-- Үр дүн -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="4" alignment="CENTER"
+              style="-fx-background-color: #313244; -fx-padding: 16 32; -fx-background-radius: 10;">
+            <Label text="Торгууль"
+                   style="-fx-font-size: 11px; -fx-text-fill: #a6adc8;"/>
+            <HBox spacing="6" alignment="CENTER">
+                <Label fx:id="resultLabel" text="?"
+                       style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: #a6e3a1;"/>
+                <Label text="₮"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #6c7086; -fx-padding: 12 0 0 0;"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="6">
+            <Label fx:id="infoLabel" text=""
+                   style="-fx-font-size: 13px; -fx-text-fill: #cdd6f4;"/>
+            <Label fx:id="ruleLabel" text=""
+                   style="-fx-font-size: 12px; -fx-text-fill: #a6adc8;"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: #f38ba8; -fx-font-size: 12px;"/>
+
+</VBox>

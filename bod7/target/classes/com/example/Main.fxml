@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.Controller"
+      spacing="15"
+      style="-fx-background-color: #fdf0ff; -fx-padding: 20;">
+
+    <Label text="RGB7150 - Гурвалжин"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #6a1b9a;"/>
+
+    <Label text="4 саваанаас 3-ыг нь сонгож гурвалжин байгуулах боломжтой эсэхийг тодорхойл. Саваануудыг хугалж болохгүй."
+           wrapText="true"
+           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-background-color: #e8d5f5; -fx-padding: 8; -fx-background-radius: 6;"/>
+
+    <Separator/>
+
+    <Label text="4 савааны уртыг оруулна уу:"
+           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="s1Field" promptText="1-р" prefWidth="70"
+                   style="-fx-font-size: 14px; -fx-padding: 6 10; -fx-border-color: #aa66cc; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+        <TextField fx:id="s2Field" promptText="2-р" prefWidth="70"
+                   style="-fx-font-size: 14px; -fx-padding: 6 10; -fx-border-color: #aa66cc; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+        <TextField fx:id="s3Field" promptText="3-р" prefWidth="70"
+                   style="-fx-font-size: 14px; -fx-padding: 6 10; -fx-border-color: #aa66cc; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+        <TextField fx:id="s4Field" promptText="4-р" prefWidth="70"
+                   style="-fx-font-size: 14px; -fx-padding: 6 10; -fx-border-color: #aa66cc; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Бодох"
+                onAction="#calculate"
+                style="-fx-background-color: #7b1fa2; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 7 18; -fx-background-radius: 6;"/>
+        <Button text="Цэвэрлэх"
+                onAction="#clear"
+                style="-fx-background-color: #e0e0e0; -fx-text-fill: #333; -fx-font-size: 13px; -fx-padding: 7 14; -fx-background-radius: 6;"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Үр дүн:"
+           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #6a1b9a;"/>
+
+    <VBox spacing="4" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-padding: 12 20; -fx-border-color: #cc99ee; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <Label fx:id="resultLabel" text="-"
+               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #7b1fa2;"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: #cc2222; -fx-font-size: 12px;"/>
+
+    <Separator/>
+
+    <Label text="Жишээ: 4 2 1 3 → TRIANGLE   |   7 2 2 4 → SEGMENT   |   3 5 9 1 → IMPOSSIBLE"
+           wrapText="true"
+           style="-fx-font-size: 12px; -fx-text-fill: #666; -fx-background-color: #f3e5ff; -fx-padding: 5 8; -fx-background-radius: 4;"/>
+
+</VBox>
